@@ -45,8 +45,8 @@ export const site = {
 
   /** Site description. Used in meta tags. */
   description: t(
-    'Chen Zhuo’s projects and notes on Linux handwriting and information retrieval.',
-    'Chen Zhuo 的个人主页，记录 Linux 手写输入和信息检索相关的项目与笔记。',
+    'Chen Zhuo is an undergraduate at Tianjin University studying mixer-first radios for quantum readout and Bluetooth Low Energy receivers.',
+    'Chen Zhuo，天津大学未来技术学院本科生。研究方向为面向量子读出的混频器优先射频架构与低功耗蓝牙接收机。',
   ),
 
   /** Language code for the site. */
@@ -69,8 +69,13 @@ export const site = {
      * HTML is supported.
      */
     subtitle:
-      t('Software projects', '软件项目') +
-      ' &nbsp;·&nbsp; <a href="https://github.com/readme666">@readme666</a>',
+      t('Undergraduate student', '本科生') +
+      ' &nbsp;·&nbsp; ' +
+      t(
+        '<a href="https://en.tju.edu.cn/">Tianjin University</a>',
+        '<a href="https://www.tju.edu.cn/">天津大学</a>',
+      ) +
+      ' &nbsp;·&nbsp; <a href="https://sites.google.com/view/east-lab/">EAST Lab</a>',
     moreInfo: '',
   },
 
@@ -200,9 +205,31 @@ export const site = {
 
   // ─── About page sections ──────────────────────────────────────────────────
 
+  research: {
+    /** Show research interests below the academic biography. */
+    enabled: true,
+    heading: t('research interests', '研究方向'),
+    topics: [
+      {
+        title: t('Mixer-first radios for quantum readout', '面向量子读出的混频器优先（Mixer-First）射频架构'),
+        description: t(
+          'In a mixer-first receiver, the input mixer translates the quantum readout signal to a lower frequency for processing.',
+          '这类接收机以混频器作为前端的第一级，将量子读出信号转换到较低的频率，便于后续处理。',
+        ),
+      },
+      {
+        title: t('Bluetooth Low Energy (BLE) receivers', '低功耗蓝牙（BLE）接收机'),
+        description: t(
+          'A key design challenge is detecting weak Bluetooth signals while keeping receiver power consumption low.',
+          '这类接收机的设计难点之一，是如何在低功耗下可靠地接收微弱的蓝牙信号。',
+        ),
+      },
+    ],
+  },
+
   announcements: {
     /** Show news/announcements section on the about page. */
-    enabled: true,
+    enabled: false,
     /** Enable vertical scroll if more than 3 items. */
     scrollable: true,
     /** Max news items to show (undefined = show all). */

@@ -87,6 +87,22 @@ const renderedAnnouncements = await Promise.all(
         )
       }
 
+      {
+        site.research.enabled && (
+          <section class="mt-8 research" aria-labelledby="research">
+            <h2 id="research">{site.research.heading}</h2>
+            <dl>
+              {site.research.topics.map((topic) => (
+                <div>
+                  <dt>{topic.title}</dt>
+                  <dd>{topic.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+
       <!-- Announcements / News -->
       {
         site.announcements.enabled && allAnnouncements.length > 0 && (
@@ -222,6 +238,21 @@ const renderedAnnouncements = await Promise.all(
 </Base>
 
 <style>
+  .prose :global(p + p) {
+    margin-top: 0.85rem;
+  }
+  .research h2 {
+    border-bottom: 1px solid var(--global-divider-color);
+    padding-bottom: 0.3rem;
+  }
+  .research dl > div {
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  .research dt {
+    font-weight: 700;
+  }
   @media (max-width: 575px) {
     .clearfix :global(.prose) { clear: both; padding-top: 1rem; }
   }

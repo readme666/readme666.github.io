@@ -1,0 +1,28 @@
+---
+import { site } from '@config/site';
+const path = Astro.url.pathname.slice(site.base.length).replace(/^\/404\/$/, '/404.html');
+const target = site.zh ? 'en' : 'zh-CN';
+---
+
+{
+  site.languageSwitch && (
+    <a
+      class="px-3 py-1 text-sm"
+      data-astro-reload
+      hreflang={target}
+      lang={target}
+      href={site.zh ? path : '/zh' + path}
+    >
+      {site.languageName}
+    </a>
+  )
+}
+<style>
+  a {
+    color: var(--global-text-color);
+    white-space: nowrap;
+  }
+  a:hover {
+    color: var(--global-theme-color);
+  }
+</style>

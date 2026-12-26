@@ -1,0 +1,58 @@
+---
+import { site } from '@config/site';
+import Page from '@layouts/Page.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.importance - b.data.importance,
+);
+const repos = [
+  ...projects.map(({ data }) => ({ name: data.github, description: data.description })),
+  {
+    name: 'readme666/readme666.github.io',
+    description: site.t(
+      'Source for this website, built with Astro and as-folio.',
+      '本网站的源代码，使用 Astro 和 as-folio 构建。',
+    ),
+  },
+];
+const user = site.socials.github_username;
+---
+
+<Page title={site.t('Repositories', '代码仓库')}>
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title">{site.t('repositories', '代码仓库')}</h1>
+      <p class="post-description">
+        <a href={`https://github.com/${user}?tab=repositories`}>GitHub · @{user}</a>
+      </p>
+    </header>
+    <ul class="post-list">
+      {
+        repos.map((repo) => (
+          <li>
+            <>
+              <h3>
+                <a href={'https://github.com/' + repo.name}>{repo.name}</a>
+              </h3>
+              <p>{repo.description}</p>
+            </>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>
+<style>
+  h1 {
+    font-size: 2rem;
+  }
+  h3 {
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+  }
+  li {
+    padding: 1rem 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+</style>

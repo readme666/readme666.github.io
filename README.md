@@ -21,6 +21,8 @@ On systems with a custom libvips installation, set `SHARP_IGNORE_GLOBAL_LIBVIPS=
 
 ## Publishing
 
-Push source changes to `main`. Run `yarn deploy` from a clean checkout to rebuild and publish the contents of `dist/` to the `gh-pages` branch of `origin`. GitHub Pages serves the root of that branch. Pushing to `main` alone does not publish.
+Push your commits to `main` to publish both languages. [GitHub Actions](https://github.com/readme666/readme666.github.io/actions/workflows/deploy.yml) builds the site, checks both homepages and the search index, then deploys `dist/` directly to GitHub Pages.
+
+To redeploy the latest remote `main` without a new commit, run `yarn deploy` with GitHub CLI signed in or use **Run workflow** in Actions.
 
 See [CUSTOMIZE.md](CUSTOMIZE.md) for the content structure.

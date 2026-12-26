@@ -38,7 +38,7 @@
     "validate": "yarn test:all",
     "prepare": "husky",
     "citations:update": "node --strip-types scripts/update-citations.ts",
-    "deploy": "yarn build && bash scripts/publish.sh"
+    "deploy": "gh workflow run deploy.yml --ref main -R readme666/readme666.github.io"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.2.0",

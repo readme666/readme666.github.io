@@ -28,6 +28,12 @@ jobs:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: yarn install --immutable
+      - name: Install Pandoc for LaTeX articles
+        uses: pandoc/actions/setup@dad02246c528d7888992b063050d14b77ae423b0
+        with:
+          version: '3.15'
+      - name: Test TeX conversion and math rendering
+        run: yarn test src/loaders/tex.test.ts
       - run: yarn build
       - name: Check both homepages and the search index
         run: |

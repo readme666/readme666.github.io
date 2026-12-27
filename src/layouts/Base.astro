@@ -81,8 +81,12 @@ const personJsonLd = isHome ? JSON.stringify({
 
     <!-- Favicon -->
     <link rel="icon" href={`${site.base}/favicon.svg`} type="image/svg+xml" />
-    <link rel="alternate" hreflang="en" href={new URL(pathname.slice(site.base.length), site.url)} />
-    <link rel="alternate" hreflang="zh-CN" href={new URL('/zh' + pathname.slice(site.base.length), site.url)} />
+    {Astro.locals.postHasTranslation !== false && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(pathname.slice(site.base.length), site.url)} />
+        <link rel="alternate" hreflang="zh-CN" href={new URL('/zh' + pathname.slice(site.base.length), site.url)} />
+      </>
+    )}
     <link rel="alternate" type="application/rss+xml" href={site.base + '/rss.xml'} />
 
     <!-- Fonts are self-hosted via Fontsource (imported in global.css) — no FOUT -->

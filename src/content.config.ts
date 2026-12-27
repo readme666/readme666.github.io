@@ -1,20 +1,23 @@
 import { glob } from 'astro/loaders';
-import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
+import { defineCollection } from 'astro:content';
+
+import { site } from './config/site';
+import { postsLoader } from './loaders/posts';
 
 const root = process.env.ASTRO_BASE === '/zh' ? './src/content-zh' : './src/content';
 
 // ─── Posts ─────────────────────────────────────────────────────────────────
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: `${root}/posts` }),
+  loader: postsLoader(`${root}/posts`, site.blog.texPosts),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string().optional(),
     tags: z.array(z.string()).optional().default([]),
     categories: z.array(z.string()).optional().default([]),
-    /** Enable KaTeX math rendering. */
+    /** Optional metadata for compatibility. KaTeX renders automatically. */
     math: z.boolean().optional().default(false),
     /** Show table of contents sidebar. */
     toc: z.boolean().optional().default(true),

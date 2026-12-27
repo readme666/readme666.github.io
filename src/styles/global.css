@@ -1161,11 +1161,51 @@
     font-weight: 600;
   }
 
-  /* KaTeX display math */
-  .prose .math-display {
-    overflow-x: auto;
-    padding: 0.5rem 0;
+  :is(#post-content, #distill-post-content) {
+    & :is(h2, h3, h4) {
+      margin: 1.6em 0 0.55em;
+      line-height: 1.3;
+    }
+    & h2 {
+      font-size: 1.5rem;
+    }
+    & h3 {
+      font-size: 1.2rem;
+    }
+    & :is(p, ol, ul, pre, table) {
+      margin-block: 1em;
+    }
+    & :is(ol, ul) {
+      padding-inline-start: 1.5em;
+      list-style: revert;
+    }
+    & li > p {
+      margin-block: 0.35em;
+    }
+    & [id^='tex-display-'] {
+      scroll-margin-top: calc(var(--navbar-height, 57px) + 1rem);
+    }
   }
+}
+
+/* A long centered display must scroll from its left edge, including equation numbers. */
+.prose .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: 0.5em;
+  scrollbar-width: thin;
+}
+
+.prose .katex-display > .katex {
+  min-width: max-content;
+}
+
+.prose .katex-display .katex-html:has(> .tag) {
+  padding-inline: 3em;
+}
+
+.prose .katex-display .katex-html > .tag {
+  right: 0.25em;
 }
 
 /* ─── Shiki dual-theme dark mode ─────────────────────────────────────────── */

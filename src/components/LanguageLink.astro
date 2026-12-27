@@ -1,6 +1,8 @@
 ---
 import { site } from '@config/site';
-const path = Astro.url.pathname.slice(site.base.length).replace(/^\/404\/$/, '/404.html');
+const path = Astro.locals.postHasTranslation === false
+  ? '/blog/'
+  : Astro.url.pathname.slice(site.base.length).replace(/^\/404\/$/, '/404.html');
 const target = site.zh ? 'en' : 'zh-CN';
 ---
 

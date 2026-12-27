@@ -1,4 +1,5 @@
 ---
+import { site } from '@config/site';
 import type { MarkdownHeading } from 'astro';
 
 interface Props {
@@ -13,7 +14,7 @@ if (tocHeadings.length === 0) return;
 ---
 
 <nav
-  aria-label="Table of contents"
+  aria-label={site.t('Table of contents', '目录')}
   class="toc sticky top-20"
   style="font-size: 0.8rem; max-height: calc(100vh - 6rem); overflow-y: auto;"
 >
@@ -21,7 +22,7 @@ if (tocHeadings.length === 0) return;
     class="mb-2 font-semibold tracking-wide uppercase"
     style="font-size: 0.7rem; color: var(--global-text-color-light);"
   >
-    Table of Contents
+    {site.t('Table of Contents', '目录')}
   </p>
   <ul class="space-y-1" style="list-style: none; padding: 0; margin: 0;">
     {

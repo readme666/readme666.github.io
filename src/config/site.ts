@@ -174,6 +174,8 @@ export const site = {
   // ─── Blog ──────────────────────────────────────────────────────────────────
 
   blog: {
+    /** Load single-file LaTeX articles alongside Markdown and MDX posts using Pandoc. */
+    texPosts: true,
     /** Name shown in the blog page heading. */
     name: t('blog', '博客'),
     description: t('Notes on handwriting and information retrieval', '手写输入与信息检索笔记'),

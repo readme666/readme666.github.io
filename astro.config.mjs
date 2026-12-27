@@ -1,5 +1,5 @@
 // Pinned to 7.2.0 (7.2.1 breaks Shiki in mdx blocks) — bump with astro.
-import { unified } from '@astrojs/markdown-remark';
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
@@ -9,6 +9,40 @@ import rehypeExternalLinks from 'rehype-external-links';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import Icons from 'unplugin-icons/vite';
+
+/** A standalone $$...$$ line should look the same as a multi-line display. */
+function remarkDisplayMath() {
+  return (tree, file) => {
+    const source = String(file);
+    function walk(node) {
+      if (node.type === 'paragraph' && node.children.length === 1) {
+        const math = node.children[0];
+        if (math.type === 'inlineMath' && source.startsWith('$$', math.position.start.offset)) {
+          math.data.hProperties.className = ['math-display'];
+        }
+      }
+      node.children?.forEach(walk);
+    }
+    walk(tree);
+  };
+}
+
+/** Stop a bad formula from reaching Pages as red text. Keep MathML for screen readers. */
+function rehypeCheckMath() {
+  function walk(node) {
+    if (node.properties?.className?.includes('katex-mathml')) {
+      node.properties.dataPagefindIgnore = true;
+      return;
+    }
+    node.children?.forEach(walk);
+  }
+
+  return (tree, file) => {
+    const error = file.messages.find((message) => message.source === 'rehype-katex');
+    if (error) throw new Error(`${error.name}: ${error.cause?.message ?? error.reason}`);
+    walk(tree);
+  };
+}
 
 /**
  * Remark plugin: rewrite root-relative src/href inside raw HTML blocks in .md files.
@@ -127,9 +161,12 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath, remarkBasePaths],
+      remarkPlugins: [remarkMath, remarkDisplayMath, remarkBasePaths],
       rehypePlugins: [
+        // Collect headings before KaTeX adds duplicate HTML, MathML and source text.
+        rehypeHeadingIds,
         [rehypeKatex, { strict: false }],
+        rehypeCheckMath,
         [
           rehypeExternalLinks,
           {

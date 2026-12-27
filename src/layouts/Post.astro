@@ -47,7 +47,9 @@ const canonicalURL = new URL(`${site.base}/blog/${post.id}/`, site.url).toString
 // Generated OG image (falls back to static og.image if post has its own cover)
 const ogImagePath = post.data.image
   ? new URL(post.data.image, site.url).toString()
-  : new URL(`/og/blog/${post.id}.png`, site.url).toString();
+  : site.zh && !Astro.locals.postHasTranslation
+    ? undefined
+    : new URL(`/og/blog/${post.id}.png`, site.url).toString();
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -138,7 +140,7 @@ const jsonLd = {
     <div class="flex gap-8">
       <!-- TOC sidebar (desktop only) -->
       {
-        headings.length > 0 && (
+        post.data.toc && headings.some((h) => h.depth === 2 || h.depth === 3) && (
           <aside class="hidden lg:block w-52 flex-shrink-0">
             <TOC headings={headings} />
           </aside>

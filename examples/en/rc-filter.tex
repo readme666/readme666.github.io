@@ -1,0 +1,52 @@
+% ---
+% tags: [rf, circuits]
+% description: Calculate the cutoff frequency of an RC low-pass filter and see how a probe shifts it.
+% ---
+\documentclass{article}
+\usepackage{amsmath}
+\newcommand{\fc}{f_{\mathrm{c}}}
+\title{Measuring the cutoff of an RC low-pass filter}
+\date{2026-12-01}
+
+\begin{document}
+\maketitle
+
+Can an oscilloscope probe change the cutoff frequency of a filter?
+For a small capacitor, even a few picofarads of probe capacitance can matter.
+
+\section{The unloaded filter}
+
+An ideal voltage source drives a series resistor \(R\) followed by a capacitor
+\(C\) to ground. Taking the output across the capacitor gives
+\begin{equation}
+  \label{eq:rc}
+  H(j\omega) = \frac{V_{\mathrm{out}}}{V_{\mathrm{in}}}
+  = \frac{1}{1+j\omega RC}.
+\end{equation}
+
+At the cutoff frequency \(\fc\), the voltage gain falls to \(1/\sqrt{2}\)
+of its DC value. From equation \eqref{eq:rc},
+\[
+  \begin{aligned}
+    |H(j2\pi\fc)| &= \frac{1}{\sqrt{1+(2\pi\fc RC)^2}} = \frac{1}{\sqrt{2}}, \\
+    \fc &= \frac{1}{2\pi RC}.
+  \end{aligned}
+\]
+
+\subsection{Adding the probe}
+
+With \(R=1\,\mathrm{k}\Omega\) and \(C=100\,\mathrm{pF}\), the cutoff is
+\(1.59\,\mathrm{MHz}\). A probe adds \(C_{\mathrm{p}}=10\,\mathrm{pF}\)
+in parallel with the capacitor. Neglecting resistive loading gives
+\[
+  f_{\mathrm{meas}} = \frac{1}{2\pi R(C+C_{\mathrm{p}})}
+  = \frac{1}{2\pi (1\,\mathrm{k}\Omega)(100\,\mathrm{pF}+10\,\mathrm{pF})}
+  = \frac{10}{11}\fc \approx 1.45\,\mathrm{MHz}.
+\]
+
+Two checks can help confirm that the probe caused this \(9.1\%\) shift.
+\begin{itemize}
+  \item Switch to a lower-capacitance probe. The cutoff should rise.
+  \item Include the probe capacitance in the simulation and compare the two frequency sweeps.
+\end{itemize}
+\end{document}

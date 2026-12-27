@@ -205,13 +205,43 @@ export const site = {
 
   // ─── About page sections ──────────────────────────────────────────────────
 
+  education: {
+    /** Display current and upcoming degree programs on the homepage. */
+    enabled: true,
+    heading: t('Education', '教育经历'),
+    institution: t('Tianjin University', '天津大学'),
+    programs: [
+      {
+        status: t('In progress', '在读'),
+        degree: t(
+          'Bachelor’s degree in Integrated Circuits and Integrated Systems',
+          '集成电路与集成系统 · 学士',
+        ),
+        school: t('School of Future Technology', '未来技术学院'),
+        url: 'https://qiushi.tju.edu.cn/',
+      },
+      {
+        status: t('Starts August 2027', '2027 年 8 月入学'),
+        degree: t(
+          'Direct-entry Ph.D. in Microelectronics and Solid-State Electronics',
+          '微电子学与固体电子学 · 博士（直博）',
+        ),
+        school: t('School of Microelectronics', '微电子学院'),
+        url: 'https://sme.tju.edu.cn/',
+      },
+    ],
+  },
+
   research: {
     /** Show research interests below the academic biography. */
     enabled: true,
-    heading: t('research interests', '研究方向'),
+    heading: t('Research Interests', '研究方向'),
     topics: [
       {
-        title: t('Mixer-first radios for quantum readout', '面向量子读出的混频器优先（Mixer-First）射频架构'),
+        title: t(
+          'Mixer-first radios for quantum readout',
+          '面向量子读出的混频器优先（Mixer-First）射频架构',
+        ),
         description: t(
           'In a mixer-first receiver, the input mixer translates the quantum readout signal to a lower frequency for processing.',
           '这类接收机以混频器作为前端的第一级，将量子读出信号转换到较低的频率，便于后续处理。',
@@ -238,14 +268,9 @@ export const site = {
 
   latestPosts: {
     /** Show latest blog posts section on the about page. */
-    enabled: true,
+    enabled: false,
     scrollable: true,
     limit: 3 as number | undefined,
-  },
-
-  selectedPapers: {
-    /** Show selected publications section on the about page. */
-    enabled: false,
   },
 
   // ─── Features ─────────────────────────────────────────────────────────────
@@ -360,6 +385,14 @@ export const site = {
   // ─── Publications ─────────────────────────────────────────────────────────
 
   publications: {
+    /** List personal publications from papers.bib on the homepage. */
+    enabled: true,
+    heading: t('Publications', '学术论文'),
+    emptyMessage: t('No personal publications listed yet.', '暂未列出个人论文。'),
+    lab: {
+      label: t('Browse EAST Lab publications', '查看 EAST Lab 的论文列表'),
+      url: 'https://sites.google.com/view/east-lab/publications',
+    },
     /**
      * Show badges for individual publication entries.
      * Can be disabled globally here; also toggleable per entry in BibTeX.

@@ -174,8 +174,21 @@ export const site = {
   // ─── Blog ──────────────────────────────────────────────────────────────────
 
   blog: {
-    /** Load single-file LaTeX articles alongside Markdown and MDX posts using Pandoc. */
-    texPosts: true,
+    /** Publish PDFs in the posts directories with a self-hosted reader and download links. */
+    pdfPosts: true,
+    pdf: {
+      open: t('Open PDF', '打开 PDF'),
+      download: t('Download', '下载'),
+      previous: t('Previous page', '上一页'),
+      next: t('Next page', '下一页'),
+      page: t('Page', '页码'),
+      pages: (count: number) => t(count === 1 ? '1 page' : `${count} pages`, `${count} 页`),
+      zoomIn: t('Zoom in', '放大'),
+      zoomOut: t('Zoom out', '缩小'),
+      fit: t('Fit width', '适合宽度'),
+      loading: t('Opening PDF…', '正在加载 PDF…'),
+      unavailable: t('Preview unavailable. Open the original PDF.', '预览不可用，请打开 PDF 原件。'),
+    },
     /** Name shown in the blog page heading. */
     name: t('blog', '博客'),
     description: t('Notes on handwriting and information retrieval', '手写输入与信息检索笔记'),

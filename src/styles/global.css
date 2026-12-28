@@ -1182,9 +1182,6 @@
     & li > p {
       margin-block: 0.35em;
     }
-    & [id^='tex-display-'] {
-      scroll-margin-top: calc(var(--navbar-height, 57px) + 1rem);
-    }
   }
 }
 

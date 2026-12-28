@@ -6,14 +6,14 @@ import PageLayout from '@layouts/Page.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('posts');
+  const allPosts = await getCollection('posts', (p) => !p.data.hidden && !p.data.draft);
   const perPage = site.blog.postsPerPage;
   const postCategories = allPosts.flatMap((p) => p.data.categories);
   const allCategories = [...new Set([...postCategories, ...site.blog.displayCategories])];
 
   return allCategories.flatMap((category) => {
     const catPosts = allPosts
-      .filter((p) => !p.data.hidden && !p.data.draft && p.data.categories.includes(category))
+      .filter((p) => p.data.categories.includes(category))
       .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
     const totalPages = Math.ceil(catPosts.length / perPage);
     return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => {

@@ -35,7 +35,7 @@ const lastmodFormatted = lastmod
   ? lastmod.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
   : null;
 
-const rt = post.body ? calcReadingTime(post.body, site.blog.wordsPerMinute) : 1;
+const rt = post.body ? calcReadingTime(post.body, site.blog.wordsPerMinute) : undefined;
 
 // Related posts (if post has tags)
 const allPosts = await getCollection('posts');
@@ -70,7 +70,7 @@ const jsonLd = {
 
 <Base title={title} description={description} robots={effectiveRobots} image={ogImagePath}>
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
@@ -85,7 +85,7 @@ const jsonLd = {
           },
           { '@type': 'ListItem', position: 2, name: title, item: canonicalURL },
         ],
-      })}
+      }).replaceAll('<', '\\u003c')}
     />
 
     {vega && (
@@ -134,7 +134,7 @@ const jsonLd = {
       </>
     )}
   </Fragment>
-  {site.features.progressBar && <ReadingProgress />}
+  {site.features.progressBar && !post.data.pdf && <ReadingProgress />}
 
   <div class="page-container py-8">
     <div class="flex gap-8">

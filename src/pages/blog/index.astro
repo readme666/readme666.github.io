@@ -148,7 +148,7 @@ const postYears = [...postsByYear.keys()].sort((a, b) => b - a);
                               <p class="card-text">{post.data.description}</p>
                             )}
                             <p class="post-meta">
-                              {mins} min read &nbsp;&middot;&nbsp;
+                              {post.data.pdf ? 'PDF · ' + site.blog.pdf.pages(post.data.pdf.pages) : mins + site.t(' min read', ' 分钟阅读')} &nbsp;&middot;&nbsp;
                               <span>
                                 <IconCalendar style="font-size:0.75rem;" /> {year}
                               </span>

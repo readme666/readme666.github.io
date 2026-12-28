@@ -40,6 +40,7 @@ const isExternal = 'external' in post && post.external === true;
 const title = post.data.title;
 const date = post.data.date;
 const description = post.data.description;
+const pdf = 'pdf' in post.data ? post.data.pdf : undefined;
 const tags = post.data.tags ?? [];
 const categories = post.data.categories ?? [];
 // Use `image` field as thumbnail (matches schema field name)
@@ -78,6 +79,7 @@ const year = d.getFullYear();
         </h3>
         {description && <p>{description}</p>}
         <p class="post-meta">
+          {pdf && <>PDF &middot; {site.blog.pdf.pages(pdf.pages)} &middot; </>}
           {minutes && <>{minutes} {site.t('min read','分钟阅读')} &nbsp;&middot;&nbsp; </>}
           <time datetime={d.toISOString()}>{formattedDate}</time>
         </p>
@@ -133,6 +135,7 @@ const year = d.getFullYear();
       </h3>
       {description && <p>{description}</p>}
       <p class="post-meta">
+        {pdf && <>PDF &middot; {site.blog.pdf.pages(pdf.pages)} &middot; </>}
         {minutes && <>{minutes} {site.t('min read','分钟阅读')} &nbsp;&middot;&nbsp; </>}
         <time datetime={d.toISOString()}>{formattedDate}</time>
       </p>

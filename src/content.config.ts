@@ -10,13 +10,15 @@ const root = process.env.ASTRO_BASE === '/zh' ? './src/content-zh' : './src/cont
 // ─── Posts ─────────────────────────────────────────────────────────────────
 
 const posts = defineCollection({
-  loader: postsLoader(`${root}/posts`, site.blog.texPosts),
+  loader: postsLoader(`${root}/posts`, site.blog.pdfPosts),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string().optional(),
     tags: z.array(z.string()).optional().default([]),
     categories: z.array(z.string()).optional().default([]),
+    /** File properties supplied by the PDF loader. */
+    pdf: z.object({ pages: z.number().int().positive(), bytes: z.number().positive() }).optional(),
     /** Optional metadata for compatibility. KaTeX renders automatically. */
     math: z.boolean().optional().default(false),
     /** Show table of contents sidebar. */
